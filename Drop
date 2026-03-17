@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>A.L Noir Nation – Batch 001</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: #000;
+      color: #fff;
+      text-align: center;
+    }
+    header {
+      padding: 50px 20px;
+      background: linear-gradient(90deg, #000000, #1a1a1a);
+    }
+    h1 { font-size: 3em; color: #f9b237; margin-bottom: 0.2em; }
+    h2 { font-size: 1.5em; color: #ff7f50; margin-bottom: 1em; }
+    section { padding: 30px 20px; }
+    .notes { font-size: 1.2em; margin-bottom: 20px; }
+    button {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      background-color: #f9b237;
+      border: none;
+      color: #000;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+    button:hover { background-color: #ff9c3f; }
+    input, label { display: block; margin: 10px auto; font-size: 1em; }
+    input { padding: 10px; width: 80%; max-width: 300px; border-radius: 5px; border: none; }
+    .counter { font-size: 1.5em; margin-top: 20px; color: #ff7f50; }
+    footer { padding: 20px; font-size: 0.9em; color: #888; }
+    #popup {
+      display:none;
+      margin-top:20px;
+      background:#111;
+      padding:20px;
+      border-radius:10px;
+      color:#f9b237;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>A.L Noir Nation</h1>
+  <h2>Play Bold. Smell Legendary.</h2>
+  <p>Batch 001 – 12 Bottles Only</p>
+</header>
+
+<section>
+  <h3>Fragrance Notes</h3>
+  <p class="notes">Orange • Pineapple • Vanilla</p>
+</section>
+
+<section>
+  <h3>Reserve Your Bottle</h3>
+  <p>To reserve your spot, click the button below. Payment instructions will be sent via text.</p>
+  
+  <button id="textReserveBtn">How to Reserve</button>
+
+  <div id="popup">
+    <h4>Step 1: Text "Noir Reserve"</h4>
+    <p>Send a text to <strong>910-975-8119</strong> with the keyword <strong>Noir Reserve</strong>.</p>
+    <h4>Step 2: Receive Payment Instructions</h4>
+    <p>We’ll reply with instructions for sending $2 via Cash App or PayPal to confirm your reservation.</p>
+    <h4>Step 3: Fill Out Your Info</h4>
+    <p>Once payment is sent, submit your name and phone number in the form below to get your drop alert.</p>
+    <button id="closePopup" style="margin-top:10px; padding:10px 20px; background:#ff7f50; border:none; border-radius:5px; color:#000; cursor:pointer;">Close</button>
+  </div>
+
+  <form id="reservationForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="tel" id="phone" placeholder="Phone Number (e.g., 7045551234)" required>
+    <input type="text" id="payment" placeholder="Payment Method (Cash App / PayPal)" required>
+    <button type="submit">Submit Reservation</button>
+  </form>
+
+  <p class="counter">0 / 12 Paid Reservations</p>
+</section>
+
+<footer>
+  &copy; 2026 A.L Noir Nation. All Rights Reserved.
+</footer>
+
+<script>
+  // Popup logic
+  const btn = document.getElementById('textReserveBtn');
+  const popup = document.getElementById('popup');
+  const close = document.getElementById('closePopup');
+
+  btn.addEventListener('click', () => {
+    popup.style.display = 'block';
+  });
+
+  close.addEventListener('click', () => {
+    popup.style.display = 'none';
+  });
+
+  // Reservation form handler
+  const form = document.getElementById('reservationForm');
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Thanks! Your reservation is noted. We’ll confirm your payment and text you with the drop instructions.');
+    form.reset();
+  });
+
+  // Placeholder counter
+  const counter = document.querySelector('.counter');
+  let paidReservations = 0; // update manually as payments are confirmed
+  function updateCounter() {
+    counter.textContent = paidReservations + " / 12 Paid Reservations";
+  }
+</script>
+
+</body>
+</html>
